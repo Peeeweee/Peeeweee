@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="136" viewBox="0 0 374 136" fill="none">
+  <style>
+    @keyframes barGlide {
+      0%, 100% { opacity: 0.35; }
+      40% { opacity: 1; }
+      75% { opacity: 0.35; }
+    }
+    .accent-bar { animation: barGlide 3.8s ease-in-out infinite; }
+    .num-txt {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-txt {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .title-txt {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .desc-txt {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .meta-txt {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+
+  <!-- Card Container -->
+  <rect width="374" height="136" rx="12" fill="#07060C"/>
+  <rect x="0.75" y="0.75" width="372.5" height="134.5" rx="12" stroke="#2A214A" stroke-width="1.5"/>
+
+  <!-- Animated Top Violet Sheen -->
+  <rect x="20" y="0.75" width="334" height="2.5" rx="1.25" fill="#A855F7" class="accent-bar" style="animation-delay:1.20s"/>
+
+  <!-- Top Row: Number Pill + Category Badge -->
+  <rect x="18" y="16" width="28" height="20" rx="5" fill="#7C3AED"/>
+  <text x="32" y="30" text-anchor="middle" fill="#FFFFFF" class="num-txt">04</text>
+
+  <rect x="54" y="16" width="84" height="20" rx="5" fill="#161226" stroke="#2A214A"/>
+  <text x="96" y="30" text-anchor="middle" fill="#7C3AED" class="badge-txt">WEB3</text>
+
+  <!-- Right Arrow Indicator -->
+  <text x="356" y="30" text-anchor="end" fill="#8F82B8" class="meta-txt">VIEW ↗</text>
+
+  <!-- Repo Title -->
+  <text x="18" y="60" fill="#F5F3FF" class="title-txt">Project-_ReLumina</text>
+
+  <!-- Description (2 lines max) -->
+  <text x="18" y="80" fill="#C4B5FD" class="desc-txt">Blockchain-based transparent disaster relief</text>
+  <text x="18" y="96" fill="#C4B5FD" class="desc-txt">platform.</text>
+
+  <!-- Bottom Language Pill -->
+  <rect x="18" y="106" width="102" height="20" rx="10" fill="#100E1B" stroke="#2A214A"/>
+  <rect x="27" y="112" width="8" height="8" rx="2" fill="#A855F7"/>
+  <text x="41" y="120" fill="#F5F3FF" class="meta-txt">TypeScript</text>
+</svg>

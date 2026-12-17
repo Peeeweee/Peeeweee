@@ -4,6 +4,72 @@
   "handle": "PEEEWEEE",
   "bio": "There's nothing I kent do",
   "location": "DAVAO CITY, PH",
+  "university": "University of Southeastern Philippines",
+  "about": {
+    "headline": "Full-stack builder & creative technologist from Davao City.",
+    "subline": "University of Southeastern Philippines · turning ideas into sharp web apps, AI tools & data stories.",
+    "currently": [
+      { "tag": "BUILDING", "text": "Project_Larga & Project_ImageR (TS)" },
+      { "tag": "EXPLORING", "text": "AI workflows, shaders & Python / R" },
+      { "tag": "OPEN TO", "text": "Collabs, freelance & open-source" }
+    ]
+  },
+  "featuredProjects": [
+    {
+      "repo": "Project_Larga",
+      "title": "Project_Larga",
+      "desc": "Modern TypeScript web application crafted with clean architecture.",
+      "lang": "TypeScript",
+      "badge": "FEATURED"
+    },
+    {
+      "repo": "Project_ImageR",
+      "title": "Project_ImageR",
+      "desc": "Interactive image processing & visual tooling built in TypeScript.",
+      "lang": "TypeScript",
+      "badge": "RECENT"
+    },
+    {
+      "repo": "Project-Bito_Sort",
+      "title": "Project-Bito_Sort",
+      "desc": "Bidirectional topological sorting algorithm for DAGs in Java.",
+      "lang": "Java",
+      "badge": "ALGORITHM"
+    },
+    {
+      "repo": "Project-_ReLumina",
+      "title": "Project-_ReLumina",
+      "desc": "Blockchain-based transparent disaster relief platform.",
+      "lang": "TypeScript",
+      "badge": "WEB3"
+    }
+  ],
+  "socials": [
+    {
+      "id": "email",
+      "label": "EMAIL",
+      "handle": "kentpaulodelgado",
+      "url": "mailto:kentpaulodelgado@gmail.com"
+    },
+    {
+      "id": "linkedin",
+      "label": "LINKEDIN",
+      "handle": "kent-paulo-delgado",
+      "url": "https://www.linkedin.com/in/kent-paulo-delgado-ba4561314/"
+    },
+    {
+      "id": "instagram",
+      "label": "INSTAGRAM",
+      "handle": "@paulos_dev",
+      "url": "https://www.instagram.com/paulos_dev/"
+    },
+    {
+      "id": "github",
+      "label": "REPOS",
+      "handle": "60+ builds",
+      "url": "https://github.com/Peeeweee?tab=repositories"
+    }
+  ],
   "themes": {
     "light": {
       "bg": "#FFFFFF",
@@ -20,7 +86,7 @@
       "textPrimary": "#150A2B",
       "textSecondary": "#43316B",
       "textMuted": "#76659E",
-      "auraOpacity": 0.14,
+      "auraOpacity": 0.16,
       "portraitShades": [
         "#FFFFFF",
         "#EFE8FF",
@@ -30,7 +96,6 @@
         "#4C1D95",
         "#1E0B3B"
       ],
-      "portraitInvert": true,
       "contributionShades": [
         "#F0EAFF",
         "#D8B4FE",
@@ -49,8 +114,8 @@
       "bg": "#07060C",
       "surface": "#100E1B",
       "surfaceAlt": "#161226",
-      "border": "#261E42",
-      "borderStrong": "#6D28D9",
+      "border": "#2A214A",
+      "borderStrong": "#7C3AED",
       "violetDeep": "#2E1065",
       "violetMid": "#5B21B6",
       "violetCore": "#7C3AED",
@@ -59,8 +124,8 @@
       "lavender": "#E9D5FF",
       "textPrimary": "#F5F3FF",
       "textSecondary": "#C4B5FD",
-      "textMuted": "#8579A8",
-      "auraOpacity": 0.2,
+      "textMuted": "#8F82B8",
+      "auraOpacity": 0.24,
       "portraitShades": [
         "#07060C",
         "#1C0B36",
@@ -70,13 +135,12 @@
         "#C084FC",
         "#F5F3FF"
       ],
-      "portraitInvert": false,
       "contributionShades": [
-        "#151026",
-        "#3B1278",
-        "#6D28D9",
-        "#9333EA",
-        "#E9D5FF"
+        "#161028",
+        "#4C1D95",
+        "#7C3AED",
+        "#A855F7",
+        "#F3E8FF"
       ],
       "iconPalette": {
         "violetDark": "#2E1065",

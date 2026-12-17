@@ -4,8 +4,12 @@ import { fileURLToPath } from "node:url";
 
 import { fetchGitHubData } from "./fetch-github.mjs";
 import { buildHeroSVG } from "./svg/hero.mjs";
+import { buildAboutCardSVG } from "./svg/about-card.mjs";
 import { buildBlueprintSVG } from "./svg/blueprint.mjs";
+import { buildProjectCardSVG } from "./svg/projects.mjs";
 import { buildLoadoutSVG } from "./svg/loadout.mjs";
+import { buildConnectButtonSVG } from "./svg/connect.mjs";
+import { buildFooterSVG } from "./svg/footer.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -31,8 +35,18 @@ async function main() {
   for (const mode of ["light", "dark"]) {
     const theme = config.themes[mode];
     outputs.push([`hero-${mode}.svg`, buildHeroSVG(config, theme, portrait, data)]);
+    outputs.push([`about-${mode}.svg`, buildAboutCardSVG(config, theme)]);
     outputs.push([`blueprint-${mode}.svg`, buildBlueprintSVG(config, theme, data)]);
     outputs.push([`loadout-${mode}.svg`, buildLoadoutSVG(config, theme, data)]);
+    outputs.push([`footer-${mode}.svg`, buildFooterSVG(config, theme)]);
+
+    (config.featuredProjects || []).forEach((proj, idx) => {
+      outputs.push([`project-${idx + 1}-${mode}.svg`, buildProjectCardSVG(proj, idx, theme)]);
+    });
+
+    (config.socials || []).forEach((social, idx) => {
+      outputs.push([`connect-${social.id}-${mode}.svg`, buildConnectButtonSVG(social, idx, theme)]);
+    });
   }
 
   await Promise.all(
@@ -44,7 +58,7 @@ async function main() {
     })
   );
 
-  console.log("[generate] Done!");
+  console.log(`[generate] Done! Generated ${outputs.length} reactive SVG files.`);
 }
 
 main().catch((err) => {

@@ -135,14 +135,14 @@ export function buildHeroSVG(config, theme, portrait, data) {
       45% { opacity: 0.65; }
     }
     @keyframes waveMid {
-      0%, 100% { opacity: 0.78; }
-      22% { opacity: 1; filter: brightness(1.22); }
-      45% { opacity: 0.82; }
+      0%, 100% { opacity: 0.72; }
+      22% { opacity: 1; filter: brightness(1.35); }
+      45% { opacity: 0.78; }
     }
     @keyframes waveHi {
-      0%, 100% { opacity: 0.88; }
-      22% { opacity: 1; filter: brightness(1.3); }
-      45% { opacity: 0.9; }
+      0%, 100% { opacity: 0.85; }
+      22% { opacity: 1; filter: brightness(1.48) drop-shadow(0 0 6px ${t.violetNeon}); }
+      45% { opacity: 0.88; }
     }
     @keyframes dotPulse {
       0%, 100% { opacity: 0.45; }
