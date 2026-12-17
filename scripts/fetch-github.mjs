@@ -44,8 +44,10 @@ function computeStreaks(weeks) {
   const days = weeks.flatMap((w) => w.contributionDays);
   let longest = 0;
   let running = 0;
+  let peakDayCount = 0;
 
   for (const d of days) {
+    if (d.count > peakDayCount) peakDayCount = d.count;
     if (d.count > 0 || d.level > 0) {
       running++;
       if (running > longest) longest = running;
@@ -65,7 +67,9 @@ function computeStreaks(weeks) {
     idx--;
   }
 
-  return { currentStreak: current, longestStreak: longest };
+  const last7DaysCount = days.slice(-7).reduce((sum, d) => sum + (d.count || 0), 0);
+
+  return { currentStreak: current, longestStreak: longest, peakDayCount, last7DaysCount };
 }
 
 function buildFallbackWeeks() {
@@ -156,12 +160,31 @@ async function fetchPublicContributions(username) {
   const totalMatch = html.match(/([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year/i);
   const parsedTotal = totalMatch ? parseInt(totalMatch[1].replace(/,/g, ""), 10) : null;
 
-  // Extract day cells: data-date="YYYY-MM-DD" ... data-level="0..4"
-  const cellRegex = /data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"/g;
+  // Parse <tool-tip for="contribution-day-component-...">N contributions on ...</tool-tip>
+  const tipCountById = new Map();
+  const tipRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+  let tm;
+  while ((tm = tipRegex.exec(html)) !== null) {
+    const id = tm[1];
+    const txt = tm[2].trim();
+    const numMatch = txt.match(/^(\d+)\s+contribution/i);
+    tipCountById.set(id, numMatch ? parseInt(numMatch[1], 10) : 0);
+  }
+
+  // Extract day cells: id="..." ... data-date="YYYY-MM-DD" ... data-level="0..4"
+  const tdRegex = /<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*>/g;
   const daysByDate = new Map();
   let m;
-  while ((m = cellRegex.exec(html)) !== null) {
-    daysByDate.set(m[1], parseInt(m[2], 10));
+  while ((m = tdRegex.exec(html)) !== null) {
+    const tag = m[0];
+    const date = m[1];
+    const lvlMatch = tag.match(/data-level="(\d)"/);
+    const idMatch = tag.match(/id="([^"]+)"/);
+    const level = lvlMatch ? parseInt(lvlMatch[1], 10) : 0;
+    const count = idMatch && tipCountById.has(idMatch[1])
+      ? tipCountById.get(idMatch[1])
+      : (level === 0 ? 0 : level);
+    daysByDate.set(date, { level, count });
   }
 
   if (daysByDate.size < 28) {
@@ -174,8 +197,7 @@ async function fetchPublicContributions(username) {
   let estimatedTotal = 0;
 
   for (const date of sortedDates) {
-    const level = daysByDate.get(date);
-    const count = level === 0 ? 0 : level;
+    const { level, count } = daysByDate.get(date);
     estimatedTotal += count;
     const dayOfWeek = new Date(`${date}T00:00:00Z`).getUTCDay();
     if (dayOfWeek === 0 && currentWeek.length > 0) {

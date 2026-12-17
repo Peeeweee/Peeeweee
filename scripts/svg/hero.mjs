@@ -75,6 +75,7 @@ export function buildHeroSVG(config, theme, portrait, data) {
   const my0 = 141; // 141 + 7*25 - 4 = 312px (flush with frameY + frameH = 312px!)
 
   const recentWeeks = (data.weeks || []).slice(-numCols);
+  const isLight = t.bg === "#FFFFFF";
   const matrixRects = [];
 
   for (let col = 0; col < numCols; col++) {
@@ -82,22 +83,36 @@ export function buildHeroSVG(config, theme, portrait, data) {
     for (let row = 0; row < numRows; row++) {
       const day = week[row];
       const realLvl = day ? Math.max(0, Math.min(4, day.level ?? 0)) : 0;
+      const count = day?.count ?? 0;
+      const dateStr = day?.date || "";
       const x = mx0 + col * sqStep;
       const y = my0 + row * sqStep;
       const fill = cShades[realLvl];
       const delay = ((col * 0.12 + row * 0.16) % 4.6).toFixed(2);
+      const tip = dateStr ? `${dateStr}: ${count} contribution${count === 1 ? "" : "s"}` : `${count} commits`;
 
       if (realLvl === 0) {
         matrixRects.push(
-          `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${fill}" class="sq-0" style="animation-delay:${delay}s"/>`
-        );
-      } else if (realLvl >= 3) {
-        matrixRects.push(
-          `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${fill}" class="sq-hi" style="animation-delay:${delay}s"/>`
+          `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${fill}" class="sq-0" style="animation-delay:${delay}s"><title>${tip}</title></rect>`
         );
       } else {
+        const cls = realLvl >= 3 ? "sq-hi" : "sq-mid";
+        // High-contrast label color inside each active square for both Light & Dark themes
+        const numFill = isLight
+          ? (realLvl >= 2 ? "#FFFFFF" : "#2E1065")
+          : (realLvl >= 4 ? "#150A2B" : "#F5F3FF");
+        const countLabel = count > 99 ? "99+" : String(count);
+        const cx = x + sqSize / 2;
+        const cy = y + sqSize / 2 + 3;
+
         matrixRects.push(
-          `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${fill}" class="sq-mid" style="animation-delay:${delay}s"/>`
+          `<g class="${cls}" style="animation-delay:${delay}s">` +
+            `<title>${tip}</title>` +
+            `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${fill}"/>` +
+            (count > 0
+              ? `<text x="${cx}" y="${cy}" text-anchor="middle" fill="${numFill}" class="sq-num">${countLabel}</text>`
+              : "") +
+          `</g>`
         );
       }
     }
@@ -105,7 +120,8 @@ export function buildHeroSVG(config, theme, portrait, data) {
 
   const totalStr = (data.totalContributions ?? 0).toLocaleString("en-US");
   const streakStr = `${data.currentStreak ?? 0}D STREAK`;
-  const bestStr = `${data.longestStreak ?? 0}D BEST`;
+  const peakStr = data.peakDayCount ? `PEAK ${data.peakDayCount}/D · ` : "";
+  const bestStr = `${peakStr}${data.longestStreak ?? 0}D BEST`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
   <defs>
@@ -170,6 +186,11 @@ export function buildHeroSVG(config, theme, portrait, data) {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.5px;
+    }
+    .sq-num {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.5px;
+      font-weight: 800;
     }
   </style>
 
