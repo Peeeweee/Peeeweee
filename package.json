@@ -1,0 +1,11 @@
+{
+  "name": "peeeweee-github-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimalist black & violet pixel-portrait and animated SVG GitHub Profile README for Peeeweee",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "portrait": "powershell -ExecutionPolicy Bypass -File scripts/photo-to-grid.ps1"
+  }
+}

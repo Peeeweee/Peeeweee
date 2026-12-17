@@ -1,0 +1,121 @@
+{
+  "username": "Peeeweee",
+  "displayName": "Kent Paulo Delgado",
+  "handle": "PEEEWEEE",
+  "bio": "There's nothing I kent do",
+  "location": "DAVAO CITY, PH",
+  "themes": {
+    "light": {
+      "bg": "#FFFFFF",
+      "surface": "#F7F4FF",
+      "surfaceAlt": "#EFE9FF",
+      "border": "#DDD2FE",
+      "borderStrong": "#A78BFA",
+      "violetDeep": "#2E1065",
+      "violetMid": "#5B21B6",
+      "violetCore": "#6D28D9",
+      "violetNeon": "#7C3AED",
+      "violetBright": "#9333EA",
+      "lavender": "#C4B5FD",
+      "textPrimary": "#150A2B",
+      "textSecondary": "#43316B",
+      "textMuted": "#76659E",
+      "auraOpacity": 0.14,
+      "portraitShades": [
+        "#FFFFFF",
+        "#EFE8FF",
+        "#D8C4FE",
+        "#B088FA",
+        "#7C3AED",
+        "#4C1D95",
+        "#1E0B3B"
+      ],
+      "portraitInvert": true,
+      "contributionShades": [
+        "#F0EAFF",
+        "#D8B4FE",
+        "#A855F7",
+        "#7C3AED",
+        "#3B0764"
+      ],
+      "iconPalette": {
+        "violetDark": "#2E1065",
+        "violetCore": "#5B21B6",
+        "violetNeon": "#7C3AED",
+        "lavender": "#A855F7"
+      }
+    },
+    "dark": {
+      "bg": "#07060C",
+      "surface": "#100E1B",
+      "surfaceAlt": "#161226",
+      "border": "#261E42",
+      "borderStrong": "#6D28D9",
+      "violetDeep": "#2E1065",
+      "violetMid": "#5B21B6",
+      "violetCore": "#7C3AED",
+      "violetNeon": "#A855F7",
+      "violetBright": "#C084FC",
+      "lavender": "#E9D5FF",
+      "textPrimary": "#F5F3FF",
+      "textSecondary": "#C4B5FD",
+      "textMuted": "#8579A8",
+      "auraOpacity": 0.2,
+      "portraitShades": [
+        "#07060C",
+        "#1C0B36",
+        "#3B1278",
+        "#6D28D9",
+        "#9333EA",
+        "#C084FC",
+        "#F5F3FF"
+      ],
+      "portraitInvert": false,
+      "contributionShades": [
+        "#151026",
+        "#3B1278",
+        "#6D28D9",
+        "#9333EA",
+        "#E9D5FF"
+      ],
+      "iconPalette": {
+        "violetDark": "#2E1065",
+        "violetCore": "#7C3AED",
+        "violetNeon": "#A855F7",
+        "lavender": "#E9D5FF"
+      }
+    }
+  },
+  "pillars": [
+    {
+      "num": "01",
+      "title": "CRAFT",
+      "line1": "Full-stack web apps",
+      "line2": "TS, React & Next.js"
+    },
+    {
+      "num": "02",
+      "title": "LAB",
+      "line1": "AI & data analytics",
+      "line2": "Python, Jupyter & R"
+    },
+    {
+      "num": "03",
+      "title": "SHIP",
+      "line1": "Creative builds &",
+      "line2": "open-source tools"
+    }
+  ],
+  "stack": [
+    { "id": "ts", "label": "TypeScript", "pips": 5 },
+    { "id": "js", "label": "JavaScript", "pips": 5 },
+    { "id": "react", "label": "React", "pips": 5 },
+    { "id": "nextjs", "label": "Next.js", "pips": 4 },
+    { "id": "tailwind", "label": "Tailwind", "pips": 5 },
+    { "id": "html", "label": "HTML/CSS", "pips": 5 },
+    { "id": "python", "label": "Python", "pips": 4 },
+    { "id": "java", "label": "Java", "pips": 4 },
+    { "id": "r", "label": "R", "pips": 4 },
+    { "id": "c", "label": "C", "pips": 3 }
+  ]
+}
