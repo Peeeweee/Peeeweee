@@ -80,7 +80,7 @@
 
   <!-- Right Live Telemetry Pills -->
   <rect x="488" y="16" width="128" height="24" rx="12" fill="#100E1B" stroke="#261E42"/>
-  <text x="552" y="32" text-anchor="middle" fill="#7C3AED" class="pill-text">2,657 COMMITS</text>
+  <text x="552" y="32" text-anchor="middle" fill="#7C3AED" class="pill-text">2,659 COMMITS</text>
 
   <rect x="624" y="16" width="112" height="24" rx="12" fill="#7C3AED"/>
   <text x="680" y="32" text-anchor="middle" fill="#FFFFFF" class="pill-text">4D STREAK</text>
