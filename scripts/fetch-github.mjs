@@ -55,7 +55,10 @@ const LEVEL_MAP = {
 };
 
 function computeStreaks(weeks) {
-  const days = weeks.flatMap((w) => w.contributionDays);
+  const { toDate } = getManilaDateRange();
+  const days = weeks
+    .flatMap((w) => w.contributionDays)
+    .filter((d) => !d.date || d.date <= toDate);
   let longest = 0;
   let running = 0;
   let peakDayCount = 0;
@@ -217,7 +220,8 @@ async function fetchPublicContributions(username) {
     throw new Error("Could not parse enough contribution cells from public HTML");
   }
 
-  const sortedDates = [...daysByDate.keys()].sort();
+  // Only keep dates up to today in Asia/Manila (GitHub custom date ranges can pad through Dec 31)
+  const sortedDates = [...daysByDate.keys()].filter((d) => d <= toDate).sort();
   const weeks = [];
   let currentWeek = [];
   let estimatedTotal = 0;
