@@ -63,14 +63,14 @@
         <img alt="Email Kent" src="./assets/connect-email-light.svg" width="24%" />
       </picture>
     </a>
-    <a href="https://www.linkedin.com/in/kent-paulo-delgado-ba4561314/">
+    <a href="https://www.linkedin.com/in/kent-paulo-delgado-ba3591314/">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./assets/connect-linkedin-dark.svg" />
         <source media="(prefers-color-scheme: light)" srcset="./assets/connect-linkedin-light.svg" />
         <img alt="LinkedIn" src="./assets/connect-linkedin-light.svg" width="24%" />
       </picture>
     </a>
-    <a href="https://www.instagram.com/paulos_dev/">
+    <a href="https://www.instagram.com/peee.wiee/">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="./assets/connect-instagram-dark.svg" />
         <source media="(prefers-color-scheme: light)" srcset="./assets/connect-instagram-light.svg" />

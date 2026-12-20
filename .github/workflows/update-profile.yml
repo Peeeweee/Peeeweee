@@ -2,8 +2,9 @@ name: Update Pixel SVG Profile
 
 on:
   schedule:
-    # Runs daily at 00:00 UTC (08:00 AM Philippine Time)
-    - cron: "0 0 * * *"
+    # Runs twice daily at 00:00 UTC (8 AM PH) and 12:00 UTC (8 PM PH)
+    # so commit counts, streak, and daily squares stay fresh every day
+    - cron: "0 0,12 * * *"
   workflow_dispatch:
   push:
     branches:
