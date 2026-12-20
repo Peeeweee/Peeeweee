@@ -19,7 +19,7 @@ export function buildFooterSVG(config, theme) {
     return `<rect x="${x}" y="40" width="${bw}" height="6" rx="2" fill="${fill}" class="fw" style="animation-delay:${delay}s"/>`;
   }).join("");
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
   <style>

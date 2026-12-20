@@ -6,7 +6,7 @@
  */
 
 const GRAPHQL_QUERY = `
-query($login: String!) {
+query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     followers { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: { field: UPDATED_AT, direction: DESC }) {
@@ -16,7 +16,7 @@ query($login: String!) {
         primaryLanguage { name }
       }
     }
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks {
@@ -31,6 +31,20 @@ query($login: String!) {
   }
 }
 `;
+
+/**
+ * Returns YYYY-MM-DD date range anchored to Asia/Manila (UTC+8)
+ * so midnight–8AM PH commits aren't cut off by GitHub's UTC clock.
+ */
+function getManilaDateRange() {
+  const nowPH = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const toDate = nowPH.toISOString().slice(0, 10);
+  const fromObj = new Date(nowPH.getTime());
+  fromObj.setUTCFullYear(fromObj.getUTCFullYear() - 1);
+  fromObj.setUTCDate(fromObj.getUTCDate() + 1);
+  const fromDate = fromObj.toISOString().slice(0, 10);
+  return { fromDate, toDate };
+}
 
 const LEVEL_MAP = {
   NONE: 0,
@@ -95,6 +109,7 @@ function buildFallbackWeeks() {
 }
 
 async function fetchViaGraphQL(username, token) {
+  const { fromDate, toDate } = getManilaDateRange();
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: {
@@ -102,7 +117,14 @@ async function fetchViaGraphQL(username, token) {
       "Content-Type": "application/json",
       "User-Agent": "peeeweee-profile-generator"
     },
-    body: JSON.stringify({ query: GRAPHQL_QUERY, variables: { login: username } })
+    body: JSON.stringify({
+      query: GRAPHQL_QUERY,
+      variables: {
+        login: username,
+        from: `${fromDate}T00:00:00Z`,
+        to: `${toDate}T23:59:59Z`
+      }
+    })
   });
 
   if (!res.ok) {
@@ -150,14 +172,18 @@ async function fetchViaGraphQL(username, token) {
 }
 
 async function fetchPublicContributions(username) {
-  const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions`, {
-    headers: { "User-Agent": "peeeweee-profile-generator" }
-  });
+  const { fromDate, toDate } = getManilaDateRange();
+  const res = await fetch(
+    `https://github.com/users/${encodeURIComponent(username)}/contributions?from=${fromDate}&to=${toDate}`,
+    {
+      headers: { "User-Agent": "peeeweee-profile-generator" }
+    }
+  );
   if (!res.ok) throw new Error(`Contributions page HTTP ${res.status}`);
   const html = await res.text();
 
-  // Extract total contributions heading if present
-  const totalMatch = html.match(/([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year/i);
+  // Extract total contributions heading if present (works for both default & custom date range)
+  const totalMatch = html.match(/([\d,]+)\s+contributions?\s+in\s+(?:the\s+last\s+year|\d{4})/i);
   const parsedTotal = totalMatch ? parseInt(totalMatch[1].replace(/,/g, ""), 10) : null;
 
   // Parse <tool-tip for="contribution-day-component-...">N contributions on ...</tool-tip>
