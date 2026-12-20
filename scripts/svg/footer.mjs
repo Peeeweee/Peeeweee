@@ -19,6 +19,8 @@ export function buildFooterSVG(config, theme) {
     return `<rect x="${x}" y="40" width="${bw}" height="6" rx="2" fill="${fill}" class="fw" style="animation-delay:${delay}s"/>`;
   }).join("");
 
+  const today = new Date().toISOString().slice(0, 10);
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
   <style>
     @keyframes footWave {
@@ -39,7 +41,7 @@ export function buildFooterSVG(config, theme) {
   <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="12" stroke="${t.border}" stroke-width="1.5"/>
 
   <text x="24" y="25" fill="${t.textPrimary}" class="ft-txt">${config.handle} // &quot;${config.bio.toUpperCase()}&quot;</text>
-  <text x="${W - 24}" y="25" text-anchor="end" fill="${t.textMuted}" class="ft-txt">PURE SVG · REACTIVE THEME · AUTO-SYNCED DAILY</text>
+  <text x="${W - 24}" y="25" text-anchor="end" fill="${t.textMuted}" class="ft-txt">PURE SVG · REACTIVE THEME · SYNCED ${today}</text>
 
   ${waveBlocks}
 </svg>`;
