@@ -2,9 +2,9 @@ name: Update Pixel SVG Profile
 
 on:
   schedule:
-    # Runs twice daily at 00:00 UTC (8 AM PH) and 12:00 UTC (8 PM PH)
-    # so commit counts, streak, and daily squares stay fresh every day
-    - cron: "0 0,12 * * *"
+    # Runs every hour (free on public repos) so pushes to ANY of your repos
+    # automatically reflect in your commits, streak, and daily squares.
+    - cron: "0 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -30,7 +30,7 @@ jobs:
 
       - name: Generate animated SVG assets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: npm run generate
 
       - name: Commit updated SVGs if changed
