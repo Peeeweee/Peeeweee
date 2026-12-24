@@ -85,10 +85,10 @@
 
   <!-- Right Live Telemetry Pills -->
   <rect x="488" y="16" width="128" height="24" rx="12" fill="#F7F4FF" stroke="#DDD2FE"/>
-  <text x="552" y="32" text-anchor="middle" fill="#6D28D9" class="pill-text">2,764 COMMITS</text>
+  <text x="552" y="32" text-anchor="middle" fill="#6D28D9" class="pill-text">2,839 COMMITS</text>
 
   <rect x="624" y="16" width="112" height="24" rx="12" fill="#6D28D9"/>
-  <text x="680" y="32" text-anchor="middle" fill="#FFFFFF" class="pill-text">5D STREAK</text>
+  <text x="680" y="32" text-anchor="middle" fill="#FFFFFF" class="pill-text">6D STREAK</text>
 
   <!-- Subtle Top Divider -->
   <line x1="24" y1="54" x2="736" y2="54" stroke="#DDD2FE" stroke-opacity="0.75"/>
@@ -794,8 +794,8 @@
     <g class="sq-mid" style="animation-delay:2.08s"><title>2026-12-21: 54 contributions</title><rect x="694" y="166" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="179.5" text-anchor="middle" fill="#2E1065" class="sq-num">54</text></g>
     <g class="sq-mid" style="animation-delay:2.24s"><title>2026-12-22: 3 contributions</title><rect x="694" y="191" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="204.5" text-anchor="middle" fill="#2E1065" class="sq-num">3</text></g>
     <g class="sq-mid" style="animation-delay:2.40s"><title>2026-12-23: 30 contributions</title><rect x="694" y="216" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="229.5" text-anchor="middle" fill="#2E1065" class="sq-num">30</text></g>
-    <g class="sq-mid" style="animation-delay:2.56s"><title>2026-12-24: 1 contribution</title><rect x="694" y="241" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="254.5" text-anchor="middle" fill="#2E1065" class="sq-num">1</text></g>
-    <rect x="694" y="266" width="21" height="21" rx="4" fill="#F0EAFF" class="sq-0" style="animation-delay:2.72s"><title>0 commits</title></rect>
+    <g class="sq-mid" style="animation-delay:2.56s"><title>2026-12-24: 3 contributions</title><rect x="694" y="241" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="254.5" text-anchor="middle" fill="#2E1065" class="sq-num">3</text></g>
+    <g class="sq-mid" style="animation-delay:2.72s"><title>2026-12-25: 73 contributions</title><rect x="694" y="266" width="21" height="21" rx="4" fill="#D8B4FE"/><text x="704.5" y="279.5" text-anchor="middle" fill="#2E1065" class="sq-num">73</text></g>
     <rect x="694" y="291" width="21" height="21" rx="4" fill="#F0EAFF" class="sq-0" style="animation-delay:2.88s"><title>0 commits</title></rect>
   </g>
 </svg>
